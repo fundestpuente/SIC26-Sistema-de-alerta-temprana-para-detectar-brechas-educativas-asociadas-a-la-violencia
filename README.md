@@ -8,11 +8,11 @@ Sección: EC...
 ---
 
 ## 👥 Integrantes del Grupo
--
--
--
--
--
+- Mesias Mariscal (Líder)
+- Erick Obando
+- Giandree Rios
+- Roy Laaz
+- Santiago Ulcuango
 
 ---
 
