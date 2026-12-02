@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Datos crudos pesados (descargar desde portales oficiales / Google Drive)
+data/raw/*
+!data/raw/.gitkeep
+
+# Accesos directos de Google Drive y temporales del sistema
+*.gdoc
+*.gsheet
+*.gslides
+.DS_Store
+Thumbs.db
+desktop.ini
