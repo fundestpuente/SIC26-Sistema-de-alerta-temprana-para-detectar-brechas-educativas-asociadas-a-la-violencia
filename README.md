@@ -1,7 +1,7 @@
 # Sistema de Alerta Temprana y Priorización Territorial
 Detección de brechas educativas asociadas a la violencia cantonal en Ecuador (2014–2026)
 
-Curso: Samsung Innovation Campus – Módulo de Python (Ecuador 2026)  
+Curso: Samsung Innovation Campus – Módulo de Python (Ecuador 2026).  
 Sección: EC...
 
 ---
