@@ -59,11 +59,22 @@ export default function EcuadorMap({
 
     L.control.zoom({ position: 'bottomright' }).addTo(map)
 
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; OpenStreetMap &copy; CARTO · Datos: MDI, MINEDUC, INEC',
-      subdomains: 'abcd',
-      maxZoom: 18,
-    }).addTo(map)
+    L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+      {
+        attribution: 'Tiles &copy; Esri · Datos: MDI, MINEDUC, INEC',
+        maxZoom: 16,
+      }
+    ).addTo(map)
+
+    L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
+      {
+        maxZoom: 16,
+        opacity: 0.65,
+        pane: 'overlayPane',
+      }
+    ).addTo(map)
 
     mapRef.current = map
     return () => {
