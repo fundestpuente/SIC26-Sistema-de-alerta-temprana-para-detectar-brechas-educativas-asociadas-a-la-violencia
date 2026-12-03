@@ -2,7 +2,7 @@
 Análisis espacio-temporal de los 221 cantones con datos abiertos oficiales (2014–2026)
 
 Curso: Samsung Innovation Campus – Módulo de Python (Ecuador 2026).  
-Sección: EC...
+Sección: ECB
 
 ---
 
