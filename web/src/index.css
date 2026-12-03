@@ -1,0 +1,44 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+  }
+}
+
+.leaflet-container {
+  background: #e2ecf5;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.leaflet-tooltip.canton-tip {
+  background: rgba(15, 23, 42, 0.94);
+  color: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 10px;
+  padding: 8px 11px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.28);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.leaflet-tooltip.canton-tip::before {
+  display: none;
+}
+
+/* Scrollbar sutil en paneles */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

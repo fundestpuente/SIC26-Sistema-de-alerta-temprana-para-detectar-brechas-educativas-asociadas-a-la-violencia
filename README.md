@@ -56,11 +56,14 @@ El flujo integra cuatro fuentes oficiales de datos abiertos del Ecuador bajo una
    pip install -r requirements.txt
    ```
 
-3. **Ejecutar la Aplicación Web Interactiva (Streamlit + Modelo ML en vivo):**
+3. **Ejecutar la Aplicación Web Interactiva (React + Leaflet — ultrarrápida, enfocada al usuario):**
    ```bash
-   streamlit run app.py
+   cd web
+   npm install
+   npm run dev
    ```
-   *(También lista para desplegar gratis en Streamlit Community Cloud apuntando a `app.py`).*
+   Se abre en `http://localhost:5173` (mapa fluido de los 221 cantones, búsqueda instantánea, ficha ciudadana por cantón, trayectoria `2014–2026`, cantones colindantes y simulador ML `0 ms`).  
+   *(Para regenerar el JSON y GeoJSON optimizados desde Python tras actualizar datos: `python -m src.exportar_web`. Alternativa Python en Streamlit: `streamlit run app.py`).*
 
 4. Ejecutar el notebook integrador (100% reproducible desde `data/clean/` y `data/raw/ecuador_cantones_adm2.geojson`):
    ```bash
@@ -81,8 +84,11 @@ El flujo integra cuatro fuentes oficiales de datos abiertos del Ecuador bajo una
 ```text
 SIC26-Sistema-de-alerta-temprana-para-detectar-brechas-educativas-asociadas-a-la-violencia/
 │
-├── .streamlit/config.toml                            # Configuración visual del tablero Streamlit
-├── app.py                                            # Aplicación web interactiva (mapa 221, simulador ML en vivo)
+├── web/                                              # App web ultrarrápida (Node + React + Tailwind + Leaflet)
+│   ├── public/data/                                  # JSON y GeoJSON optimizados exportados desde Python
+│   └── src/                                          # Mapa interactivo, ficha por cantón, simulador 0 ms y modal técnico
+├── .streamlit/config.toml                            # Configuración visual del tablero alternativo en Streamlit
+├── app.py                                            # Tablero alternativo en Python (Streamlit)
 │
 ├── data/
 │   ├── raw/                                          # Fuentes crudas pesadas (ignoradas en Git) + cartografía
@@ -122,7 +128,8 @@ SIC26-Sistema-de-alerta-temprana-para-detectar-brechas-educativas-asociadas-a-la
 │   ├── __init__.py
 │   ├── __main__.py
 │   ├── alerta_temprana.py
-│   └── modelo_predictivo.py
+│   ├── modelo_predictivo.py
+│   └── exportar_web.py
 │
 ├── requirements.txt                                  # Dependencias del entorno
 ├── .gitignore

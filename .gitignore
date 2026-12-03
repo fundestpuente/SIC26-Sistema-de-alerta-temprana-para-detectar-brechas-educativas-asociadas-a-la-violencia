@@ -14,6 +14,10 @@ data/raw/*
 !data/raw/.gitkeep
 !data/raw/ecuador_cantones_adm2.geojson
 
+# Node / Frontend build artifacts
+web/node_modules/
+web/dist/
+
 # Accesos directos de Google Drive y temporales del sistema
 *.gdoc
 *.gsheet
