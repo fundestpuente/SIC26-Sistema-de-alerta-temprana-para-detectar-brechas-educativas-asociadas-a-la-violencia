@@ -12,6 +12,7 @@ env/
 # Datos crudos pesados (descargar desde portales oficiales / Google Drive)
 data/raw/*
 !data/raw/.gitkeep
+!data/raw/ecuador_cantones_adm2.geojson
 
 # Accesos directos de Google Drive y temporales del sistema
 *.gdoc
