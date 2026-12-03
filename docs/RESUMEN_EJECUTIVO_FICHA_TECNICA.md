@@ -83,7 +83,7 @@ En `src/modelo_predictivo.py` se entrenó un ensamble interpretable (**40% Regre
 | Regresión Logística (Ablación sin violencia, 7 vars) | 0,857 | 0,828 | 0,720 | 0,686 | 0,625 | 0,131 |
 
 - **Resultado de ablación:** incorporar las tres variables de violencia (tasa cantonal, homicidios adolescentes `12–17` y contagio espacial de vecinos) incrementa consistentemente el ROC-AUC en **Régimen Costa** (`0,828 → 0,840` en Logística, `0,832 → 0,845` en Random Forest y **`0,847`** en el Ensamble), y las tres presentan coeficientes estandarizados positivos (`+0,163`, `+0,121` y `+0,068`).
-- **Despliegue interactivo:** el modelo corre en vivo en la aplicación web `app.py` (Streamlit), permitiendo consultar la probabilidad predicha (`data/clean/predicciones_ml_221_cantones.csv`) y simular escenarios *"¿Qué pasa si...?"* por cantón.
+- **Despliegue interactivo:** `src/exportar_web.py` exporta los resultados validados, la cartografía simplificada (`221/221` cantones) y los coeficientes estandarizados del modelo a `web/public/data/`, alimentando la aplicación web interactiva en React + Leaflet (`web/`) con simulador instantáneo *"¿Qué pasa si...?"* (`0 ms`).
 
 ---
 

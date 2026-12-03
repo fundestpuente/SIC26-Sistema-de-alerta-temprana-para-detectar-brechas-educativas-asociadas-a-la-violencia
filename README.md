@@ -29,7 +29,7 @@ El flujo integra cuatro fuentes oficiales de datos abiertos del Ecuador bajo una
 ### 🔎 Principales Hallazgos Empíricos (Ver [Ficha Técnica Completa](docs/RESUMEN_EJECUTIVO_FICHA_TECNICA.md))
 - **Señal robusta en Régimen Costa (OLS `HC3`):** Controlando por ruralidad, población y saturación docente, la violencia letal se asocia significativamente con el abandono fiscal (`p = 0,0022` en Costa; `p = 0,0042` nacional), mientras su asociación con no promoción académica es nula (`p = 0,7369`).
 - **Backtesting fuera de muestra (`2021–2022 → 2023–2024`):** En Régimen Costa (`N = 92` cantones ≥ 15.000 hab.), el detector Z-score anticipó el cuartil más severo de abandono fiscal 2023 con **ROC-AUC = 0,725** y **Recall = 78,3%** (`p = 0,015`) y el de contracción de matrícula fiscal 2024 con **ROC-AUC = 0,665** (**-4,11% vs. -1,79%**, `p = 0,008`).
-- **Modelo predictivo supervisado (`t → t+1`, Ensamble LR + Random Forest):** Validado temporalmente fuera de muestra en `2023` (**ROC-AUC = 0,868** nacional; **0,847** en Régimen Costa, mejorando la ablación sin violencia en Costa), desplegado en vivo en `app.py` con simulador *"¿Qué pasa si...?"*.
+- **Modelo predictivo supervisado (`t → t+1`, Ensamble LR + Random Forest):** Validado temporalmente fuera de muestra en `2023` (**ROC-AUC = 0,868** nacional; **0,847** en Régimen Costa, mejorando la ablación sin violencia en Costa), exportado desde Python (`src/exportar_web.py`) hacia la aplicación web interactiva (`web/`) con simulador *"¿Qué pasa si...?"* instantáneo (`0 ms`).
 - **Priorización territorial `2025–2026`:** **25 cantones en Alerta Crítica** (361.861 estudiantes fiscales) y **54 cantones en Alerta Latente / Temprana** (1.281.918 estudiantes fiscales), con exposición adolescente `17×–21×` superior a los cantones estables o de brecha estructural rural.
 
 ---
@@ -63,7 +63,7 @@ El flujo integra cuatro fuentes oficiales de datos abiertos del Ecuador bajo una
    npm run dev
    ```
    Se abre en `http://localhost:5173` (mapa fluido de los 221 cantones, búsqueda instantánea, ficha ciudadana por cantón, trayectoria `2014–2026`, cantones colindantes y simulador ML `0 ms`).  
-   *(Para regenerar el JSON y GeoJSON optimizados desde Python tras actualizar datos: `python -m src.exportar_web`. Alternativa Python en Streamlit: `streamlit run app.py`).*
+   *(Para regenerar el JSON y GeoJSON optimizados desde Python tras actualizar datos: `python -m src.exportar_web`).*
 
 4. Ejecutar el notebook integrador (100% reproducible desde `data/clean/` y `data/raw/ecuador_cantones_adm2.geojson`):
    ```bash
@@ -87,8 +87,6 @@ SIC26-Sistema-de-alerta-temprana-para-detectar-brechas-educativas-asociadas-a-la
 ├── web/                                              # App web ultrarrápida (Node + React + Tailwind + Leaflet)
 │   ├── public/data/                                  # JSON y GeoJSON optimizados exportados desde Python
 │   └── src/                                          # Mapa interactivo, ficha por cantón, simulador 0 ms y modal técnico
-├── .streamlit/config.toml                            # Configuración visual del tablero alternativo en Streamlit
-├── app.py                                            # Tablero alternativo en Python (Streamlit)
 │
 ├── data/
 │   ├── raw/                                          # Fuentes crudas pesadas (ignoradas en Git) + cartografía
@@ -140,7 +138,8 @@ SIC26-Sistema-de-alerta-temprana-para-detectar-brechas-educativas-asociadas-a-la
 
 ## ✅ Herramientas Implementadas
 - **Lenguaje:** Python 3.13+
-- **Librerías principales:** `pandas`, `numpy`, `matplotlib`, `seaborn`, `plotly`, `streamlit`, `scipy`, `statsmodels`, `scikit-learn`, `geopandas`, `openpyxl`
+- **Librerías principales (Python):** `pandas`, `numpy`, `matplotlib`, `seaborn`, `scipy`, `statsmodels`, `scikit-learn`, `geopandas`, `openpyxl`
+- **Interfaz web (`web/`):** Node.js, React 19, Vite, Tailwind CSS v4, Leaflet, Lucide Icons
 - **Entorno y versionado:** Jupyter Notebook / Google Colab / VS Code, Git + GitHub
 
 ---
