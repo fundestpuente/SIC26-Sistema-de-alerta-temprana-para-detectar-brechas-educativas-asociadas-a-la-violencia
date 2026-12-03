@@ -1,0 +1,17 @@
+﻿variable,descripcion
+cod_canton,Llave DPA cantonal de 4 dígitos (texto con cero a la izquierda)
+anio,Año calendario / año de inicio del ciclo lectivo (2014–2026)
+regimen_predominante,Régimen escolar mayoritario del cantón según MINEDUC (Costa / Sierra)
+poblacion_total,Población cantonal proyectada INEC Rev. 2024
+pob_adolescentes_12_17,Población cantonal de 12 a 17 años (INEC Rev. 2024)
+pct_pob_rural,Porcentaje de población en área rural (INEC)
+hom_calendario,Homicidios intencionales en año calendario (2026: ene–oct)
+hom_ciclo,Homicidios agregados en ventana de 12 meses alineada al ciclo lectivo Costa/Sierra
+tasa_hom_cal_100k,"Tasa anual de homicidios por 100,000 hab. (2026 anualizado x 12/10)"
+tasa_hom_ciclo_100k,"Tasa de homicidios por 100,000 hab. en ventana del ciclo lectivo"
+tasa_hom_adol_cal_100k,"Tasa de homicidios adolescentes (12–17 años) por 100,000 adolescentes"
+est_fiscal,"Matrícula fiscal al inicio del año lectivo (MINEDUC Inicio, hasta 2024-2025)"
+var_fiscal_anual_%,Variación interanual (%) de matrícula fiscal
+ratio_fiscal,Relación estudiantes/docente en sector fiscal
+tasa_abandono_fiscal_%,"Tasa de abandono escolar en sector fiscal al cierre (MINEDUC Fin, hasta 2023-2024)"
+tasa_no_prom_fiscal_%,Tasa de no promovidos en sector fiscal al cierre
