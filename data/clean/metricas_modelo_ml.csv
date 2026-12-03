@@ -1,0 +1,6 @@
+﻿Modelo,ROC_AUC_Nacional,ROC_AUC_Costa,Average_Precision,Precision_50,Recall_50,Brier_Score
+"Ensamble LR+RF (Completo, 10 vars)",0.868,0.847,0.705,0.638,0.661,0.136
+"Random Forest (Completo, 10 vars)",0.874,0.845,0.68,0.61,0.643,0.139
+"Regresión Logística (Completo, 10 vars)",0.856,0.84,0.719,0.638,0.661,0.138
+"Random Forest (Ablación sin violencia, 7 vars)",0.874,0.832,0.682,0.706,0.643,0.133
+"Regresión Logística (Ablación sin violencia, 7 vars)",0.857,0.828,0.72,0.686,0.625,0.131

@@ -29,6 +29,7 @@ El flujo integra cuatro fuentes oficiales de datos abiertos del Ecuador bajo una
 ### 🔎 Principales Hallazgos Empíricos (Ver [Ficha Técnica Completa](docs/RESUMEN_EJECUTIVO_FICHA_TECNICA.md))
 - **Señal robusta en Régimen Costa (OLS `HC3`):** Controlando por ruralidad, población y saturación docente, la violencia letal se asocia significativamente con el abandono fiscal (`p = 0,0022` en Costa; `p = 0,0042` nacional), mientras su asociación con no promoción académica es nula (`p = 0,7369`).
 - **Backtesting fuera de muestra (`2021–2022 → 2023–2024`):** En Régimen Costa (`N = 92` cantones ≥ 15.000 hab.), el detector Z-score anticipó el cuartil más severo de abandono fiscal 2023 con **ROC-AUC = 0,725** y **Recall = 78,3%** (`p = 0,015`) y el de contracción de matrícula fiscal 2024 con **ROC-AUC = 0,665** (**-4,11% vs. -1,79%**, `p = 0,008`).
+- **Modelo predictivo supervisado (`t → t+1`, Ensamble LR + Random Forest):** Validado temporalmente fuera de muestra en `2023` (**ROC-AUC = 0,868** nacional; **0,847** en Régimen Costa, mejorando la ablación sin violencia en Costa), desplegado en vivo en `app.py` con simulador *"¿Qué pasa si...?"*.
 - **Priorización territorial `2025–2026`:** **25 cantones en Alerta Crítica** (361.861 estudiantes fiscales) y **54 cantones en Alerta Latente / Temprana** (1.281.918 estudiantes fiscales), con exposición adolescente `17×–21×` superior a los cantones estables o de brecha estructural rural.
 
 ---
@@ -55,16 +56,22 @@ El flujo integra cuatro fuentes oficiales de datos abiertos del Ecuador bajo una
    pip install -r requirements.txt
    ```
 
-3. Ejecutar el notebook integrador (100% reproducible desde `data/clean/` y `data/raw/ecuador_cantones_adm2.geojson`):
+3. **Ejecutar la Aplicación Web Interactiva (Streamlit + Modelo ML en vivo):**
+   ```bash
+   streamlit run app.py
+   ```
+   *(También lista para desplegar gratis en Streamlit Community Cloud apuntando a `app.py`).*
+
+4. Ejecutar el notebook integrador (100% reproducible desde `data/clean/` y `data/raw/ecuador_cantones_adm2.geojson`):
    ```bash
    jupyter notebook notebooks/05_Integrador_Sistema_Alerta_Temprana_Ecuador.ipynb
    ```
 
-4. **Demo rápida por terminal (consulta interactiva de cantones):**
+5. **Demo rápida por terminal (consulta interactiva de cantones o re-entrenamiento ML):**
    ```bash
    python -m src.alerta_temprana --canton "Esmeraldas"
-   python -m src.alerta_temprana --provincia "Los Ríos" --top 10
    python -m src.alerta_temprana --cuadrante "Crítica" --top 15
+   python -m src.modelo_predictivo
    ```
    *(Para re-ejecutar los ETL `01` a `04` desde cero, descargar los archivos crudos desde los portales oficiales en `data/raw/`, omitidos de Git por su tamaño).*
 
@@ -73,6 +80,9 @@ El flujo integra cuatro fuentes oficiales de datos abiertos del Ecuador bajo una
 ## 📂 Estructura del Proyecto
 ```text
 SIC26-Sistema-de-alerta-temprana-para-detectar-brechas-educativas-asociadas-a-la-violencia/
+│
+├── .streamlit/config.toml                            # Configuración visual del tablero Streamlit
+├── app.py                                            # Aplicación web interactiva (mapa 221, simulador ML en vivo)
 │
 ├── data/
 │   ├── raw/                                          # Fuentes crudas pesadas (ignoradas en Git) + cartografía
@@ -84,6 +94,8 @@ SIC26-Sistema-de-alerta-temprana-para-detectar-brechas-educativas-asociadas-a-la
 │       ├── inec_poblacion_cantonal.csv
 │       ├── panel_cantonal_violencia_educacion.csv
 │       ├── ranking_221_cantones_alerta_temprana.csv
+│       ├── predicciones_ml_221_cantones.csv
+│       ├── metricas_modelo_ml.csv
 │       └── diccionario_panel_maestro.csv
 │
 ├── docs/                                             # Resumen ejecutivo, ficha técnica y diccionarios oficiales
@@ -108,7 +120,9 @@ SIC26-Sistema-de-alerta-temprana-para-detectar-brechas-educativas-asociadas-a-la
 │
 ├── src/                                              # Paquete Python modular del sistema de alerta temprana
 │   ├── __init__.py
-│   └── alerta_temprana.py
+│   ├── __main__.py
+│   ├── alerta_temprana.py
+│   └── modelo_predictivo.py
 │
 ├── requirements.txt                                  # Dependencias del entorno
 ├── .gitignore
@@ -119,7 +133,7 @@ SIC26-Sistema-de-alerta-temprana-para-detectar-brechas-educativas-asociadas-a-la
 
 ## ✅ Herramientas Implementadas
 - **Lenguaje:** Python 3.13+
-- **Librerías principales:** `pandas`, `numpy`, `matplotlib`, `seaborn`, `scipy`, `statsmodels`, `scikit-learn`, `geopandas`, `openpyxl`
+- **Librerías principales:** `pandas`, `numpy`, `matplotlib`, `seaborn`, `plotly`, `streamlit`, `scipy`, `statsmodels`, `scikit-learn`, `geopandas`, `openpyxl`
 - **Entorno y versionado:** Jupyter Notebook / Google Colab / VS Code, Git + GitHub
 
 ---

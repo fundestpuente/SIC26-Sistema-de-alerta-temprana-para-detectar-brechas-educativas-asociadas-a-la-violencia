@@ -71,6 +71,20 @@ Sobre la matriz de contiguidad espacial (*Queen*) de los 218 cantones continenta
 - **Fase de expansión aguda:** **2022** ($\rho = +0{,}277, p < 0{,}0001$) y **2023** ($\rho = +0{,}346, p < 0{,}0001$).
 - **Fase de estabilización/reconfiguración:** `2024` ($\rho = -0{,}014, p = 0{,}838$) y `2025` ($\rho = -0{,}095, p = 0{,}162$).
 
+### 3.5 Modelo Predictivo Supervisado ($t \to t+1$) y Prueba de Ablación (`Test = 2023`)
+En `src/modelo_predictivo.py` se entrenó un ensamble interpretable (**40% Regresión Logística L2 + 60% Random Forest**) para estimar la probabilidad de que un cantón caiga en el cuartil superior de abandono escolar fiscal (`Top 25%`) en el siguiente ciclo lectivo `t+1`, entrenando estrictamente sobre ciclos previos (`2016–2019` y `2022`, excluyendo `2020–2021` por pandemia) y evaluando fuera de muestra en los **221 cantones de `2023`**:
+
+| Modelo evaluado (`Test = 2023`, 221 cantones) | ROC-AUC Nacional | ROC-AUC Costa | Average Precision | Precisión (`≥50%`) | Recall (`≥50%`) | Brier Score |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Ensamble LR+RF (Completo, 10 variables)** | **0,868** | **0,847** | 0,705 | 0,638 | **0,661** | 0,136 |
+| Random Forest (Completo, 10 variables) | 0,874 | 0,845 | 0,680 | 0,610 | 0,643 | 0,139 |
+| Regresión Logística (Completo, 10 variables) | 0,856 | 0,840 | 0,719 | 0,638 | 0,661 | 0,138 |
+| Random Forest (Ablación sin violencia, 7 vars) | 0,874 | 0,832 | 0,682 | 0,706 | 0,643 | 0,133 |
+| Regresión Logística (Ablación sin violencia, 7 vars) | 0,857 | 0,828 | 0,720 | 0,686 | 0,625 | 0,131 |
+
+- **Resultado de ablación:** incorporar las tres variables de violencia (tasa cantonal, homicidios adolescentes `12–17` y contagio espacial de vecinos) incrementa consistentemente el ROC-AUC en **Régimen Costa** (`0,828 → 0,840` en Logística, `0,832 → 0,845` en Random Forest y **`0,847`** en el Ensamble), y las tres presentan coeficientes estandarizados positivos (`+0,163`, `+0,121` y `+0,068`).
+- **Despliegue interactivo:** el modelo corre en vivo en la aplicación web `app.py` (Streamlit), permitiendo consultar la probabilidad predicha (`data/clean/predicciones_ml_221_cantones.csv`) y simular escenarios *"¿Qué pasa si...?"* por cantón.
+
 ---
 
 ## 4. Clasificación de los 221 Cantones (Corte Violencia `2025–2026` y Educación `2023–2025`)
