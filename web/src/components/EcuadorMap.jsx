@@ -80,6 +80,8 @@ export default function EcuadorMap({
     return () => {
       map.remove()
       mapRef.current = null
+      geoLayerRef.current = null
+      layersByCodeRef.current = {}
     }
   }, [])
 

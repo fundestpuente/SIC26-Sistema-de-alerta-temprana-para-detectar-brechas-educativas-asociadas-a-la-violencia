@@ -17,6 +17,7 @@ data/raw/*
 # Node / Frontend build artifacts
 web/node_modules/
 web/dist/
+.vercel/
 
 # Accesos directos de Google Drive y temporales del sistema
 *.gdoc

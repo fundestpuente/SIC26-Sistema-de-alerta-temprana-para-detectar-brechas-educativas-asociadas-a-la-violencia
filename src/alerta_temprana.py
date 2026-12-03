@@ -107,6 +107,7 @@ def localizar_archivo(nombre: str, extras: Optional[Iterable[str | Path]] = None
         raiz / "data" / "clean",
         raiz / "data" / "raw",
         raiz / "docs",
+        raiz / "docs" / "diccionarios",
         Path("."),
         Path("output"),
         Path("data/clean"),
